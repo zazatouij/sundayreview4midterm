@@ -110,5 +110,98 @@ print("\"'") #print "' using an escape
 
 
 #SESSIONS 5 & 6 RECAP
-    #ARITHMETIC Operators
+    #EXCEPTIONS
+#There can be syntax errors with typos or runtime errors. Also, remember you need indentation after a colon.
 
+try:
+    num = input("Give me a number")
+    num = int(num)
+    num2= input("Give me another number")
+    num2= int(num2)
+    result = num/num2
+    print("The division result is", result)
+except ValueError:
+    print("Please give me a proper number")
+except ZeroDivisionError:
+    print("The second number can not be zero")
+except:
+    print("Some other exception I did not see coming")
+else:
+    print("The division result is", result)
+
+    #CONDITIONAL EXECUTION: "if" statements
+#if stmt::= "if" expression ":" suite
+    #("elif" expression":" suite)*
+    #["else"":"suite]
+num = int(input("Enter a number: "))
+if num > 0:
+    print("Positive")
+elif num < 0:
+    print("Negative")
+else:
+    print("Zero")
+    #It evaluates the suites one-by-one until one is found true.
+
+if num %2 == 0:
+    print(num, "is an even number")
+else:
+    print("You got an odd number")
+
+a = int(input("Enter first number: "))
+b = int(input("Enter second number: "))
+if a > b:
+    print(a, ">", b)
+elif a < b:
+    print(a, "<", b)
+else:
+    print(a, "=", b)
+
+    #ITERATIONS: "while" and "for" statements
+#while stmt::= "while" expression ":" suite
+    #["else" ":"suite]
+n = 1
+result = 0
+
+while n < 10:
+    result += n
+    n += 1
+print("The sum of the first 9 numbers is", result)
+
+#for stmt ::= "for" target list "in" expression list ":" suite
+    #["else" ":" suite]
+
+result = 0
+for i in range(0, 10):
+    result += i
+print("The sum of the first 9 numbers is", result)
+
+result = 0
+text = "1234567890"
+for i in text:
+    result += int(i)
+print("The sum of the first 9 numbers is", result)
+
+#use "for" when you know the number of iterations and "while" when you don't.
+
+    #EXERCISE: What does this code print?
+divisor = 3
+for num in range(0, 12, 3):
+    print(num/divisor)
+
+for letter in "Ahola":
+    print(letter)
+
+num = 0
+while num <= 5:
+    print(num)
+    num += 2
+print("Out")
+print(num)
+
+num = 0
+count = 0
+while num <= 19:
+    if num % 3 == 0:
+        count += 1
+        num +1
+    print("Numbers divisible by 3", count)
